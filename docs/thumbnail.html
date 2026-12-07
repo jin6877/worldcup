@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Gasoek+One&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css" rel="stylesheet">
+<style>
+@font-face{font-family:"Big Shoulders";src:url("file:///Users/jin6877/Desktop/brag/brag/.claude/skills/canvas-design/canvas-fonts/BigShoulders-Bold.ttf");font-weight:700}
+body{margin:0}
+.poster{width:1200px;height:630px;overflow:hidden;position:relative;background:#EDEBF3;color:#1B1630;font-family:"SUIT Variable",sans-serif}
+.dots{position:absolute;inset:0;background-image:radial-gradient(#1B1630 1px,transparent 1.25px);background-size:9px 9px;opacity:.07}
+svg.br{position:absolute;left:0;top:0}
+.final{position:absolute;left:532px;top:130px;width:136px;height:136px;border:4px solid #1B1630;background:#EDEBF3;transform:rotate(-5deg);display:flex;align-items:center;justify-content:center}
+.mis{position:relative;font-family:"Gasoek One";font-size:96px;line-height:1;color:transparent}
+.mis::before,.mis::after{content:attr(data-t);position:absolute;inset:0;mix-blend-mode:multiply}
+.mis::before{color:#2E4FC7;transform:translate(-4px,-3px)}
+.mis::after{color:#FF3D9A;transform:translate(4px,3px)}
+.title{position:absolute;left:64px;bottom:52px;font-family:"Gasoek One";font-size:104px;line-height:1;letter-spacing:-.01em}
+.copy{position:absolute;right:66px;bottom:66px;text-align:right;font-size:26px;font-weight:700;line-height:1.35}
+.copy small{display:block;margin-top:10px;font-family:"Big Shoulders";font-size:22px;letter-spacing:.06em;color:#6B6580;font-weight:700}
+.rule{position:absolute;left:64px;right:64px;top:388px;height:4px;background:#1B1630}
+</style></head><body>
+<div class="poster">
+  <div class="dots"></div>
+  <svg class="br" width="1200" height="400" viewBox="0 0 1200 400" id="br"></svg>
+  <div class="final"><span class="mis" data-t="?">?</span></div>
+  <div class="rule"></div>
+  <div class="title">이상형 월드컵</div>
+  <div class="copy">둘 중 하나만 남기세요.<small>BRAG.IO.KR/APPS/WORLDCUP</small></div>
+</div>
+<script>
+// 16강 대진표: 왼쪽 8칸(블루 판), 오른쪽 8칸(핑크 판)이 가운데 결승 칸으로 모인다
+const svg=document.getElementById('br');const NS='http://www.w3.org/2000/svg';
+const y0=58,gap=40,cy=198; // 8칸 세로 배치, 결승 높이
+function el(n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
+function side(dir,color){
+  const xs=dir<0?[64,190,300,420,532]:[1136,1010,900,780,668];
+  let ys=Array.from({length:8},(_,i)=>y0+i*gap);
+  // 출전 칸
+  ys.forEach((y,i)=>el('rect',{x:dir<0?64:1136-92,y:y-13,width:92,height:26,fill:color,style:'mix-blend-mode:multiply',opacity:i%3===1?.55:1}));
+  for(let lv=0;lv<3;lv++){
+    const x0=dir<0?(lv===0?156:xs[lv]):(lv===0?1044:xs[lv]);const x1=xs[lv+1];
+    const next=[];
+    for(let i=0;i<ys.length;i+=2){const a=ys[i],b=ys[i+1],m=(a+b)/2;next.push(m);
+      el('path',{d:`M${x0} ${a}H${x1}V${b}H${x0}M${x1} ${m}H${x1+(dir<0?0:0)}`,fill:'none',stroke:color,'stroke-width':6,style:'mix-blend-mode:multiply'});
+    }
+    ys=next;
+  }
+  // 준결승 → 결승
+  const sx=xs[3];
+  el('path',{d:`M${sx} ${ys[0]}H${dir<0?sx+60:sx-60}V${cy}H${xs[4]}M${sx} ${ys[1]}H${dir<0?sx+60:sx-60}V${cy}`,fill:'none',stroke:color,'stroke-width':6,style:'mix-blend-mode:multiply'});
+}
+side(-1,'#2E4FC7');side(1,'#FF3D9A');
+</script>
+</div></body></html>
